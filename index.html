@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="es" class="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Portfolio Académico de Matheo Da Silva Bello" />
+  <title>Matheo Da Silva Bello | Portfolio Académico</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Fraunces', 'Times New Roman', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .font-serif { font-feature-settings: "ss01"; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    /* Premium Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background-color: rgb(228 228 231); border-radius: 3px; }
+    .dark ::-webkit-scrollbar-thumb { background-color: rgb(39 39 42); }
+    ::-webkit-scrollbar-thumb:hover { background-color: rgb(200 200 200); }
+  </style>
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 min-h-screen flex font-sans transition-colors duration-200 antialiased">
+
+  <!-- Mobile Top Navigation Bar -->
+  <div class="lg:hidden fixed top-0 left-0 right-0 h-14 bg-white/80 dark:bg-zinc-950/80 backdrop-blur border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between px-4 z-30">
+    <button id="menu-toggle" class="p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200">
+      <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <svg id="menu-icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 font-serif">Portfolio Académico</div>
+    <div class="w-8"></div> <!-- Center spacer -->
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-overlay" class="hidden fixed inset-0 bg-black/40 z-30 lg:hidden"></div>
+
+  <!-- Sidebar Component -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-screen w-[260px] shrink-0 z-40 bg-white dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-800 transition-transform duration-300 -translate-x-full lg:translate-x-0">
+    <div class="flex flex-col h-full p-5 pt-16 lg:pt-5">
+      <!-- Profile Header -->
+      <a href="#home" onclick="navigateToHome(); closeMobileMenu();" class="flex items-center gap-3 mb-6 group no-underline">
+        <img id="profile-avatar" src="https://portfolio-modern-25.preview.emergentagent.com/api/static/images/matheo-perfil.jpeg" alt="Matheo Da Silva Bello" class="w-11 h-11 rounded-xl object-cover ring-1 ring-zinc-200 dark:ring-zinc-800" />
+        <div class="min-w-0">
+          <div class="text-sm font-semibold text-zinc-900 dark:text-zinc-50 truncate" id="profile-name">Matheo Da Silva Bello</div>
+          <div class="text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 truncate">Técnicas de Investig...</div>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="relative mb-6">
+        <div class="relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <input type="text" id="search-input" placeholder="Buscar tema..." class="w-full pl-9 pr-4 py-2 text-sm rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-200 placeholder-zinc-400 text-zinc-900 dark:text-zinc-100" />
+        </div>
+        <!-- Search Results Dropdown -->
+        <div id="search-results" class="hidden absolute top-full left-0 right-0 mt-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-lg overflow-hidden z-50"></div>
+      </div>
+
+      <!-- Navigation List -->
+      <nav class="flex-1 overflow-y-auto -mx-2 px-2 space-y-1" id="topics-nav-list">
+        <!-- Injected dynamically -->
+      </nav>
+
+      <!-- Footer with Theme Toggle -->
+      <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between mt-auto">
+        <span class="text-xs text-zinc-500 dark:text-zinc-400">Tema</span>
+        <button id="theme-toggle" class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 transition-colors">
+          <svg id="theme-icon-sun" class="hidden" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Display Panel -->
+  <main class="flex-1 min-w-0 pt-14 lg:pt-0">
+    <div class="max-w-5xl mx-auto px-6 lg:px-12 py-12 lg:py-20" id="main-content">
+      <!-- Injected dynamically -->
+    </div>
+  </main>
+
+  <script>
+    // Asset Resolver - Maps relative backend paths to absolute live URLs
+    const STATIC_BASE_URL = "https://portfolio-modern-25.preview.emergentagent.com/api/static";
+    
+    function resolveAsset(path) {
+      if (!path) return "";
+      if (path.startsWith("http://") || path.startsWith("https://")) return path;
+      return `${STATIC_BASE_URL}/${path.replace(/^\//, "")}`;
+    }
+
+    function getFileName(path) {
+      return path ? path.split("/").pop() : "";
+    }
+
+    // Profile & Competencies Data
+    const profile = {
+      name: "Matheo Da Silva Bello",
+      title: "Estudiante de Relaciones Laborales y Recursos Humanos",
+      degree: "Grado en Relaciones Laborales y Recursos Humanos",
+      university: "Universidad",
+      course: "2025 / 2026",
+      subject: "Técnicas de Investigación Social",
+      avatar: "https://portfolio-modern-25.preview.emergentagent.com/api/static/images/matheo-perfil.jpeg",
+      bio: "Estudiante apasionado por el estudio del comportamiento social y laboral, comprometido con el aprendizaje riguroso y la investigación aplicada. Este portfolio recoge mi trabajo dentro de la asignatura Técnicas de Investigación Social.",
+      goals: [
+        "Dominar las metodologías cuantitativas y cualitativas de investigación social.",
+        "Aplicar las técnicas aprendidas a problemas reales del ámbito laboral.",
+        "Desarrollar pensamiento crítico, ético y reflexivo ante datos y discursos."
+      ],
+      skills: [
+        "Análisis de datos",
+        "Diseño de cuestionarios",
+        "Entrevista en profundidad",
+        "Observación participante",
+        "Pensamiento crítico",
+        "Redacción académica",
+        "Trabajo en equipo",
+        "Ética en investigación"
+      ]
+    };
+
+    // The COMPLETE and EXACT 10 Topics database from the live API
+    const topics = [
+      {
+        id: 1,
+        title: "El estudio de los fenómenos sociales",
+        summary: "Fundamentos, objeto de estudio y bases epistemológicas del análisis social.",
+        map: "maps/tema-1.html",
+        glosario: "glosarios/tema-1.docx",
+        reflexion: "Con este tema he aprendido que un mismo discurso puede transmitir mucho más de lo que dice de forma explícita. Antes no me fijaba en los mensajes o ideas que hay detrás de un texto, pero ahora entiendo la importancia de identificar categorías, interpretar el significado oculto y analizar el contexto en el que se produce.\n\nLo que más me ha llamado la atención ha sido comprobar que aspectos como el teletrabajo pueden tener ventajas, pero también generar problemas que no siempre son evidentes, como la pérdida de interacción o la dificultad para desconectar del trabajo. Esto me ha hecho ver la importancia de analizar los discursos de forma crítica y no quedarme solo con la información más superficial.\n\nEn general, esta práctica me ha ayudado a desarrollar una visión más analítica y a comprender mejor cómo interpretar los mensajes que aparecen en investigaciones o en la realidad laboral, algo que considero útil para mi futuro profesional",
+        highlight_quote: "",
+        practicas_individuales: [],
+        practicas_grupales: [
+          { titulo: "Definición del contexto del problema", descripcion: "Cafetería brasileña que experimenta una caída de ventas del 20% tras cambios en el personal. Se sospecha que la baja calidad del servicio puede ser la causa principal.", fecha: "", archivo: "practicas/tema-1/practica-grupal-tema-1.docx" }
+        ]
+      },
+      {
+        id: 2,
+        title: "El proyecto de investigación",
+        summary: "Etapas, diseño y planificación de una investigación social.",
+        map: "maps/tema-2.html",
+        glosario: "glosarios/tema-2.docx",
+        reflexion: "Este tema me ha ayudado a entender que hacer una investigación social no es algo improvisado, sino un proceso organizado que requiere planificación y coherencia desde el inicio. He aprendido la importancia de formular bien el problema de investigación y de plantear preguntas claras, ya que de ellas depende todo el desarrollo posterior del estudio.\nMe ha resulta muy útil comprender cómo se construye un proyecto de investigación paso a paso, desde el marco teórico hasta la definición de hipótesis, variables y la selección del diseño y la muestra.\n\nEl contenido de este tema me ha ayudado a lograr un avance en mi forma de pensar, ya que ahora analizo los problemas sociales con más orden y sentido crítico. Me he implicado activamente al intentar relacionar los contenidos con mi futura práctica profesional. Considero que lo aprendido es muy aplicable, ya que me permitirá comprender mejor los estudios sociales y participar de manera más fundamentada en la toma de decisiones dentro de las organizaciones.",
+        highlight_quote: "",
+        practicas_individuales: [
+          { id: "t2-i1", titulo: "Práctica individual — Tema 2", descripcion: "Diseño y reformulación de un proyecto de investigación: objetivos, hipótesis y operacionalización de variables.", fecha: "", archivo: "practicas/tema-2/practica-individual.pdf" }
+        ],
+        practicas_grupales: [
+          { id: "t2-g1", titulo: "Práctica grupal I — Tema 2", descripcion: "Reformulación de preguntas de investigación para que sean concretas, lógicas y medibles.", fecha: "", archivo: "practicas/tema-2/practica-grupal-1.pdf" },
+          { id: "t2-g2", titulo: "Práctica grupal II — Tema 2", descripcion: "Segunda entrega grupal del proyecto de investigación con desarrollo metodológico aplicado.", fecha: "", archivo: "practicas/tema-2/practica-grupal-2.pdf" }
+        ]
+      },
+      {
+        id: 3,
+        title: "Búsqueda de información y fuentes documentales",
+        summary: "Uso de datos secundarios, fuentes documentales y estadísticas oficiales.",
+        map: "maps/tema-3.html",
+        glosario: "glosarios/tema-3.docx",
+        reflexion: "Este tema me ha permitido profundizar en los fundamentos del método científico y entender mejor cómo se genera el conocimiento en las ciencias sociales. He aprendido que investigar no es solo observar la realidad, sino hacerlo de manera sistemática, crítica y basada en criterios de objetividad, validez y rigor.\n\nUno de los aspectos que más me ha aportado es comprender la importancia de distinguir entre conocimiento científico y conocimiento común, así como reconocer los límites y posibles sesgos en la investigación. También he aprendido a valorar el papel del método científico como una herramienta que permite explicar y analizar fenómenos sociales de forma fundamentada y no basada únicamente en opiniones o experiencias personales.\n\nHe aprendido estos contenidos principalmente a través de la explicación teórica con ejemplos, lo que me ha ayudado a entender conceptos que al principio resultaban abstractos. Este aprendizaje ha ayudado a que ahora sea más crítico/a con la información que recibo y más consciente de la necesidad de contrastar datos y fuentes.\n\nConsidero que lo aprendido se puede aplicar tanto en el contexto académico como en mi futura práctica profesional, ya que me permite analizar la realidad social con mayor rigor y criterio.",
+        highlight_quote: "",
+        practicas_individuales: [
+          { id: "t3-i1", titulo: "Análisis de la prevalencia del convenio de empresa sobre el sectorial", descripcion: "Análisis de una sentencia del Tribunal Supremo sobre la prevalencia del convenio de empresa frente al sectorial tras la reforma laboral de 2012 y sus implicaciones en la negociación colectiva.", fecha: "", archivo: "practicas/tema-3/practica-individual.pdf" }
+        ],
+        practicas_grupales: [
+          { id: "t3-g1", titulo: "Práctica grupal — Tema 3", descripcion: "Trabajo grupal sobre el uso de datos secundarios y fuentes documentales estadísticas en investigación social.", fecha: "", archivo: "practicas/tema-3/practica-grupal.pdf" }
+        ]
+      },
+      {
+        id: 4,
+        title: "Diseño de muestras",
+        summary: "Tipos de muestreo, criterios de selección y cálculo del tamaño muestral.",
+        map: "maps/tema-4.html",
+        glosario: "glosarios/tema-4.docx",
+        reflexion: "El tema de diseño de muestras me ha permitido comprender que el muestreo es una parte fundamental de la investigación social y no solo un paso técnico. Antes pensaba que bastaba con elegir a algunas personas, pero ahora entiendo que una muestra debe ser representativa para poder generalizar los resultados con un margen de error controlado. He aprendido a diferenciar entre muestreo probabilístico y no probabilístico y a valorar cómo la elección del diseño depende de los objetivos, los recursos y el acceso a la población.\nAdemás, reflexionar sobre el tamaño de la muestra, la no respuesta y los posibles sesgos me ha ayudado a desarrollar una visión más crítica tanto al realizar como al interpretar estudios. Este tema me ha hecho consciente de la importancia del rigor metodológico y de la responsabilidad que implica tomar decisiones en un proceso de investigación.",
+        highlight_quote: "",
+        practicas_individuales: [
+          { id: "t4-i1", titulo: "Práctica individual — Tema 4", descripcion: "Diseño de muestras: criterios de selección, tipo de muestreo y cálculo del tamaño muestral para una investigación social.", fecha: "", archivo: "practicas/tema-4/practica-individual.pdf" }
+        ],
+        practicas_grupales: [
+          { id: "t4-g1", titulo: "Práctica grupal — Tema 4", descripcion: "Trabajo en equipo aplicando técnicas de diseño muestral a un caso real de investigación.", fecha: "", archivo: "practicas/tema-4/practica-grupal.pdf" }
+        ]
+      },
+      {
+        id: 5,
+        title: "La encuesta, los test y las escalas de medición",
+        summary: "Diseño de cuestionarios, escalas de medición y test psicométricos.",
+        map: "maps/tema-5.html",
+        glosario: "glosarios/tema-5.docx",
+        reflexion: "El estudio de este tema me ha ayudado a entender que la encuesta no es solo un conjunto de preguntas, sino un proceso metodológico completo que requiere planificación, rigor y coherencia. He aprendido que la calidad de los resultados depende en gran medida del diseño del cuestionario, de la formulación adecuada de las preguntas y de la correcta elección de las escalas de medición.\n\nAntes no era consciente de cómo una mala pregunta o una escala inadecuada pueden distorsionar totalmente la información recogida.\nAdemás, conocer las distintas escalas y los test me ha permitido comprender mejor cómo se miden actitudes, opiniones y capacidades, especialmente en el ámbito de los recursos humanos. Este tema ha reforzado mi pensamiento crítico y me ha hecho valorar la importancia de la validez y la fiabilidad en cualquier investigación cuantitativa.",
+        highlight_quote: "",
+        practicas_individuales: [
+          { id: "t5-i1", titulo: "Práctica individual — Tema 5", descripcion: "Diseño de un cuestionario y aplicación de escalas de medición en una encuesta social.", fecha: "", archivo: "practicas/tema-5/practica-individual.pdf" }
+        ],
+        practicas_grupales: [
+          { id: "t5-g1", titulo: "Práctica grupal — Tema 5", descripcion: "Elaboración grupal de una encuesta completa con análisis de los resultados obtenidos.", fecha: "", archivo: "practicas/tema-5/practica-grupal.pdf" }
+        ]
+      },
+      {
+        id: 6,
+        title: "Análisis de contenido",
+        summary: "Codificación, categorización y análisis sistemático de contenido.",
+        map: "maps/tema-6.html",
+        glosario: "glosarios/tema-6.docx",
+        reflexion: "Antes de estudiar este tema pensaba que analizar textos consistía simplemente en leerlos y sacar conclusiones. Ahora he aprendido que el análisis de contenido cuantitativo sigue un proceso mucho más organizado y que es importante definir bien el corpus, las categorías y las unidades de análisis para que los resultados sean fiables.\n\nLo que más me ha llamado la atención es que se puede convertir información de textos en datos que luego se analizan de forma objetiva. También he entendido mejor la importancia de la codificación y de utilizar herramientas estadísticas para obtener conclusiones con una base sólida.\n\nEn general, este tema me ha ayudado a entender mejor cómo se realiza una investigación social y creo que puede ser útil en mi futuro profesional, ya que permite analizar información de forma más crítica y fundamentada. Aunque algunos conceptos me parecieron complicados al principio, ahora tengo una idea mucho más clara de cómo funciona este tipo de análisis.",
+        highlight_quote: "",
+        practicas_individuales: [
+          { id: "t6-i1", titulo: "Práctica individual — Tema 6", descripcion: "Aplicación de técnicas de análisis de contenido sobre un material de estudio.", fecha: "", archivo: "practicas/tema-6/practica-individual.pdf" }
+        ],
+        practicas_grupales: [
+          { id: "t6-g1", titulo: "Práctica grupal — Tema 6", descripcion: "Aplicación de técnicas de análisis de contenido en una investigación grupal.", fecha: "", archivo: "practicas/tema-6/practica-grupal.docx" }
+        ]
+      },
+      {
+        id: 7,
+        title: "La investigación social y el discurso metodológico",
+        summary: "Marco epistemológico cualitativo y articulación del discurso metodológico.",
+        map: "maps/tema-7.html",
+        glosario: "glosarios/tema-7.docx",
+        reflexion: "Este tema me ha servido para darme cuenta de que no existe una única forma de investigar la realidad social. Antes pensaba que todas las investigaciones seguían un mismo método, pero ahora entiendo que, dependiendo de lo que se quiera estudiar, es más adecuado utilizar un enfoque u otro, como la fenomenología, la etnografía o la investigación-acción participativa.\n\nLo que más me ha llamado la atención es la importancia de comprender cómo piensan y viven las personas las distintas situaciones, en lugar de centrarse solo en los datos. También he aprendido cómo se organizan y analizan las respuestas mediante categorías y códigos para extraer conclusiones con sentido.\n\nEn general, este tema me ha ayudado a valorar más la investigación cualitativa y a entender que conocer la experiencia de las personas puede ser tan importante como obtener datos numéricos. Creo que es un enfoque que puede resultar muy útil en el ámbito de las relaciones laborales para comprender mejor los problemas y necesidades reales de los trabajadores.",
+        highlight_quote: "",
+        practicas_individuales: [],
+        practicas_grupales: [
+          { id: "t7-g1", titulo: "Práctica grupal — Tema 7", descripcion: "Trabajo en equipo sobre observación y técnicas etnográficas.", fecha: "", archivo: "practicas/tema-7/practica-grupal.docx" }
+        ]
+      },
+      {
+        id: 8,
+        title: "La observación científica",
+        summary: "Observación participante, diario de campo y análisis interpretativo.",
+        map: "maps/tema-8.html",
+        glosario: "glosarios/tema-8.docx",
+        reflexion: "Este tema me ha permitido comprender que la observación científica es mucho más que mirar lo que ocurre. He aprendido que debe ser una observación planificada, sistemática, objetiva y registrada, con el objetivo de obtener información fiable y útil para una investigación. También he entendido la diferencia entre la observación cotidiana, que suele ser espontánea y subjetiva, y la observación científica, que sigue un método y unos criterios establecidos.\n\nLo que más me ha llamado la atención es la variedad de formas de observar la realidad, como la observación participante, la no participante, la directa o la indirecta, y cómo cada una puede ser más adecuada según el contexto de la investigación\n. Además, me ha parecido muy interesante descubrir la importancia de la escucha activa, el análisis visual y las nuevas posibilidades que ofrecen el análisis digital y las ciberetnografías para estudiar los comportamientos en entornos virtuales.",
+        highlight_quote: "",
+        practicas_individuales: [
+          { id: "t8-i1", titulo: "Práctica individual — Tema 8", descripcion: "Análisis de datos cuantitativos: tabulación e interpretación de resultados.", fecha: "", archivo: "practicas/tema-8/practica-individual.pdf" }
+        ],
+        practicas_grupales: [
+          { id: "t8-g1", titulo: "Práctica grupal — Tema 8", descripcion: "Trabajo grupal de análisis estadístico aplicado a un caso real.", fecha: "", archivo: "practicas/tema-8/practica-grupal.pdf" }
+        ]
+      },
+      {
+        id: 9,
+        title: "La entrevista y la historia de vida",
+        summary: "Entrevistas en profundidad, biografía e historia de vida.",
+        map: "maps/tema-9.html",
+        glosario: "glosarios/tema-9.docx",
+        reflexion: "Este tema me ha permitido comprender la importancia de la entrevista como una de las principales técnicas de investigación cualitativa. He aprendido que no consiste únicamente en hacer preguntas, sino en mantener una conversación planificada que permita obtener información sobre las experiencias, opiniones y perspectivas de los participantes. Además, he entendido que la historia de vida es una herramienta muy útil para conocer cómo las trayectorias personales ayudan a comprender fenómenos sociales más amplios.\n\nLo que más me ha llamado la atención es que existen distintos tipos de entrevistas (estructuradas, semiestructuradas y en profundidad) y que la elección de una u otra depende de los objetivos de la investigación, del tiempo disponible y del perfil de los informantes. También me ha parecido especialmente interesante la importancia del papel del entrevistador, ya que debe generar un clima de confianza, escuchar de forma activa, evitar emitir juicios y adaptar las preguntas para obtener respuestas espontáneas y de calidad.\n\nEn conjunto, este tema me ha ayudado a valorar que una buena entrevista requiere preparación, habilidades comunicativas y sensibilidad hacia la persona entrevistada.",
+        highlight_quote: "",
+        practicas_individuales: [
+          { id: "t9-i1", titulo: "Práctica individual — Tema 9", descripcion: "Análisis cualitativo de datos: codificación e interpretación de discursos.", fecha: "", archivo: "practicas/tema-9/practica-individual.pdf" }
+        ],
+        practicas_grupales: []
+      },
+      {
+        id: 10,
+        title: "Los grupos de discusión",
+        summary: "Diseño y conducción de grupos de discusión y análisis del habla colectiva.",
+        map: "maps/tema-10.html",
+        glosario: "glosarios/tema-10.docx",
+        reflexion: "Con este tema he aprendido que un mismo discurso puede transmitir mucho más de lo que dice de forma explícita. Antes no me fijaba en los mensajes o ideas que hay detrás de un texto, pero ahora entiendo la importancia de identificar categorías, interpretar el significado oculto y analizar el contexto en el que se produce.\n\nLo que más me ha llamado la atención ha sido comprobar que aspectos como el teletrabajo pueden tener ventajas, pero también generar problemas que no siempre son evidentes, como la pérdida de interacción o la dificultad para desconectar del trabajo. Esto me ha hecho ver la importancia de analizar los discursos de forma crítica y no quedarme solo con la información más superficial.\n\nEn general, esta práctica me ha ayudado a desarrollar una visión más analítica y a comprender mejor cómo interpretar los mensajes que aparecen en investigaciones o en la realidad laboral, algo que considero útil para mi futuro profesional",
+        highlight_quote: "",
+        practicas_individuales: [
+          { id: "t10-i1", titulo: "Práctica individual — Tema 10", descripcion: "Comunicación de resultados y aplicación de principios éticos en investigación social.", fecha: "", archivo: "practicas/tema-10/practica-individual.pdf" }
+        ],
+        practicas_grupales: []
+      }
+    ];
+
+    // State Variables
+    let currentTopicId = null;
+    let activeTab = "individual"; // Default active tab is "P. Individual"
+
+    // Theme Management
+    function initTheme() {
+      const stored = localStorage.getItem("portfolio-theme") || "light";
+      if (stored === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("theme-icon-sun").classList.remove("hidden");
+        document.getElementById("theme-icon-moon").classList.add("hidden");
+      } else {
+        document.documentElement.classList.remove("dark");
+        document.getElementById("theme-icon-sun").classList.add("hidden");
+        document.getElementById("theme-icon-moon").classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.contains("dark");
+      if (isDark) {
+        document.documentElement.classList.remove("dark");
+        localStorage.setItem("portfolio-theme", "light");
+        document.getElementById("theme-icon-sun").classList.add("hidden");
+        document.getElementById("theme-icon-moon").classList.remove("hidden");
+      } else {
+        document.documentElement.classList.add("dark");
+        localStorage.setItem("portfolio-theme", "dark");
+        document.getElementById("theme-icon-sun").classList.remove("hidden");
+        document.getElementById("theme-icon-moon").classList.add("hidden");
+      }
+    });
+
+    // Mobile Hamburger Sidebar Toggle
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebar-overlay");
+    const openIcon = document.getElementById("menu-icon-open");
+    const closeIcon = document.getElementById("menu-icon-close");
+
+    function toggleMobileMenu() {
+      const isOpen = !sidebar.classList.contains("-translate-x-full");
+      if (isOpen) {
+        sidebar.classList.add("-translate-x-full");
+        overlay.classList.add("hidden");
+        openIcon.classList.remove("hidden");
+        closeIcon.classList.add("hidden");
+      } else {
+        sidebar.classList.remove("-translate-x-full");
+        overlay.classList.remove("hidden");
+        openIcon.classList.add("hidden");
+        closeIcon.classList.remove("hidden");
+      }
+    }
+
+    function closeMobileMenu() {
+      sidebar.classList.add("-translate-x-full");
+      overlay.classList.add("hidden");
+      openIcon.classList.remove("hidden");
+      closeIcon.classList.add("hidden");
+    }
+
+    document.getElementById("menu-toggle").addEventListener("click", toggleMobileMenu);
+    overlay.addEventListener("click", toggleMobileMenu);
+
+    // Render navigation list
+    function renderNavigation() {
+      const listContainer = document.getElementById("topics-nav-list");
+      
+      let html = `
+        <a href="#home" id="nav-home" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900 ${currentTopicId === null ? 'bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50' : 'text-zinc-600 dark:text-zinc-400'}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Inicio
+        </a>
+        <div class="px-3 py-2 text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-semibold mt-4 font-sans">Temas de clase</div>
+      `;
+
+      topics.forEach(t => {
+        const isActive = currentTopicId === t.id;
+        html += `
+          <a href="#tema-${t.id}" id="nav-tema-${t.id}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all hover:bg-zinc-50 dark:hover:bg-zinc-900 ${isActive ? 'bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 font-semibold' : 'text-zinc-600 dark:text-zinc-400'}">
+            <span class="text-xs font-semibold tabular-nums text-zinc-400 shrink-0">${String(t.id).padStart(2, '0')}</span>
+            <span class="truncate">${t.title}</span>
+          </a>
+        `;
+      });
+
+      listContainer.innerHTML = html;
+
+      // Click events
+      document.getElementById("nav-home").addEventListener("click", (e) => {
+        e.preventDefault();
+        navigateToHome();
+      });
+
+      topics.forEach(t => {
+        document.getElementById(`nav-tema-${t.id}`).addEventListener("click", (e) => {
+          e.preventDefault();
+          navigateToTopic(t.id);
+        });
+      });
+    }
+
+    function navigateToHome() {
+      currentTopicId = null;
+      window.location.hash = "home";
+      renderNavigation();
+      renderMainContent();
+      closeMobileMenu();
+      window.scrollTo(0, 0);
+    }
+
+    function navigateToTopic(id) {
+      currentTopicId = id;
+      activeTab = "individual"; // Reset to first tab "P. Individual"
+      window.location.hash = `tema-${id}`;
+      renderNavigation();
+      renderMainContent();
+      closeMobileMenu();
+      window.scrollTo(0, 0);
+    }
+
+    // Real-time search engine
+    const searchInput = document.getElementById("search-input");
+    const searchResults = document.getElementById("search-results");
+
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        searchResults.classList.add("hidden");
+        return;
+      }
+
+      const filtered = topics.filter(t => t.title.toLowerCase().includes(q));
+      if (filtered.length === 0) {
+        searchResults.innerHTML = `<div class="p-3 text-xs text-zinc-450 italic dark:text-zinc-500">No se encontraron temas</div>`;
+      } else {
+        let html = "";
+        filtered.forEach(t => {
+          html += `
+            <button class="w-full text-left px-3 py-2 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 flex items-center gap-2 text-zinc-800 dark:text-zinc-200" onclick="selectSearchTopic(${t.id})">
+              <span class="text-zinc-400 text-xs font-semibold">${String(t.id).padStart(2, '0')}</span>
+              <span class="truncate">${t.title}</span>
+            </button>
+          `;
+        });
+        searchResults.innerHTML = html;
+      }
+      searchResults.classList.remove("hidden");
+    });
+
+    searchInput.addEventListener("focus", () => {
+      if (searchInput.value.trim()) {
+        searchResults.classList.remove("hidden");
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.add("hidden");
+      }
+    });
+
+    window.selectSearchTopic = function(id) {
+      searchInput.value = "";
+      searchResults.classList.add("hidden");
+      navigateToTopic(id);
+    };
+
+    // --- RENDER DYNAMIC COMPONENTS ---
+
+    // FileViewer Component (Highly polished, supports direct download, target blank, and live PDF/Word preview)
+    function renderFileViewer(fileRelPath, emptyMessage = "Archivo no disponible", emptyHint = "") {
+      if (!fileRelPath) {
+        return `
+          <div class="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/20 p-10 text-center">
+            <div class="mx-auto h-14 w-14 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 flex items-center justify-center mb-4">
+              <svg class="h-6 w-6 text-zinc-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </div>
+            <p class="text-sm font-medium tracking-tight text-zinc-800 dark:text-zinc-200">${emptyMessage}</p>
+            ${emptyHint ? `<p class="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">${emptyHint}</p>` : ""}
+          </div>
+        `;
+      }
+
+      const fullUrl = resolveAsset(fileRelPath);
+      const fileName = getFileName(fileRelPath);
+      const ext = fileName.split('.').pop().toLowerCase();
+      
+      let label = "Archivo";
+      if (ext === "pdf") label = "Documento PDF";
+      else if (ext === "doc" || ext === "docx") label = "Documento Word";
+      else if (ext === "xls" || ext === "xlsx") label = "Hoja de cálculo";
+
+      // FileCard template
+      let cardHtml = `
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 sm:p-7">
+          <div class="flex items-start gap-5">
+            <div class="h-14 w-14 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/40 flex items-center justify-center shrink-0">
+              <svg class="h-6 w-6 text-zinc-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 dark:text-zinc-500 font-semibold">Archivo adjunto</p>
+              <p class="mt-1 text-base sm:text-lg font-medium tracking-tight truncate text-zinc-900 dark:text-zinc-50">${fileName}</p>
+              <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">${label} • Servidor Remoto</p>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a href="${fullUrl}" download="${fileName}" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-white transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Descargar documento
+            </a>
+            <a href="${fullUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              Abrir en pestaña
+            </a>
+          </div>
+        </div>
+      `;
+
+      // Live Preview iframe template
+      let previewHtml = "";
+      if (ext === "pdf") {
+        const embedUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(fullUrl)}&embedded=true`;
+        previewHtml = `
+          <div class="mt-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-card overflow-hidden">
+            <div class="px-5 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 flex items-center justify-between">
+              <span class="text-[11px] text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.18em] font-semibold">Vista previa · PDF</span>
+            </div>
+            <div class="relative w-full aspect-[4/3] md:aspect-[16/10]">
+              <iframe src="${embedUrl}" title="Vista previa PDF" class="absolute inset-0 h-full w-full bg-white border-none"></iframe>
+            </div>
+          </div>
+        `;
+      } else if (["doc", "docx", "xls", "xlsx", "ppt", "pptx"].includes(ext)) {
+        const embedUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fullUrl)}`;
+        previewHtml = `
+          <div class="mt-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-card overflow-hidden">
+            <div class="px-5 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 flex items-center justify-between">
+              <span class="text-[11px] text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.18em] font-semibold">Vista previa · Office Online</span>
+            </div>
+            <div class="relative w-full aspect-[4/3] md:aspect-[16/10]">
+              <iframe src="${embedUrl}" title="Vista previa Office Online" class="absolute inset-0 h-full w-full border-none"></iframe>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-4">
+          ${cardHtml}
+          ${previewHtml}
+        </div>
+      `;
+    }
+
+    // PracticeBlock Component (renders list of practices)
+    function renderPracticeBlock(practicas, tipo) {
+      if (!practicas || practicas.length === 0) {
+        return `
+          <div class="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/20 p-12 text-center">
+            <div class="mx-auto h-14 w-14 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 flex items-center justify-center mb-4">
+              <svg class="h-6 w-6 text-zinc-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+            </div>
+            <p class="text-sm font-medium tracking-tight text-zinc-800 dark:text-zinc-200">Este tema no dispone de práctica ${tipo === "grupal" ? "grupal" : "individual"}.</p>
+            <p class="mt-1.5 text-xs text-zinc-550 dark:text-zinc-400 max-w-md mx-auto">Cuando esté disponible, aparecerá aquí con su archivo descargable.</p>
+          </div>
+        `;
+      }
+
+      let html = "";
+      practicas.forEach((practica, index) => {
+        const isTeam = tipo === "grupal";
+        const hasFile = !!practica.archivo;
+        const total = practicas.length;
+
+        html += `
+          <div class="space-y-5">
+            <header class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 md:p-8">
+              <div class="flex items-start gap-4">
+                <div class="h-12 w-12 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/40 flex items-center justify-center shrink-0">
+                  ${isTeam ? 
+                    `<svg class="h-5 w-5 text-zinc-600 dark:text-zinc-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>` : 
+                    `<svg class="h-5 w-5 text-zinc-600 dark:text-zinc-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`
+                  }
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 dark:text-zinc-500 font-semibold">
+                    Práctica ${isTeam ? "grupal" : "individual"}
+                    ${total > 1 ? ` · ${index + 1} de ${total}` : ""}
+                  </p>
+                  <h3 class="mt-1 text-xl sm:text-2xl font-medium tracking-tight text-zinc-900 dark:text-zinc-50">${practica.titulo}</h3>
+                </div>
+              </div>
+              ${practica.descripcion ? `<p class="mt-5 text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl font-normal">${practica.descripcion}</p>` : ""}
+            </header>
+
+            ${hasFile ? renderFileViewer(practica.archivo) : ""}
+          </div>
+          ${index < total - 1 ? '<div class="h-px bg-zinc-200 dark:bg-zinc-800 my-8"></div>' : ""}
+        `;
+      });
+
+      return `<div class="space-y-10 md:space-y-14">${html}</div>`;
+    }
+
+    // --- MAIN PAGES RENDER LOGIC ---
+
+    function renderMainContent() {
+      const container = document.getElementById("main-content");
+      
+      if (currentTopicId === null) {
+        // --- RENDER PRESENTATION / HOME PAGE ---
+        let compHtml = "";
+        profile.skills.forEach(c => {
+          compHtml += `<span class="px-3 py-1.5 text-[13px] rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">${c}</span>`;
+        });
+
+        let objHtml = "";
+        profile.goals.forEach(o => {
+          objHtml += `
+            <li class="flex gap-3 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+              <svg class="mt-1.5 shrink-0 text-zinc-400" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>${o}</span>
+            </li>
+          `;
+        });
+
+        let topicsGridHtml = "";
+        topics.forEach(t => {
+          topicsGridHtml += `
+            <a href="#tema-${t.id}" onclick="event.preventDefault(); navigateToTopic(${t.id});" class="group flex items-start gap-4 p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-zinc-900 dark:hover:border-zinc-200 hover:shadow-sm transition-all duration-200">
+              <div class="text-sm font-semibold text-zinc-900 dark:text-zinc-50 tabular-nums shrink-0 mt-0.5">${String(t.id).padStart(2, '0')}</div>
+              <div class="flex-1 min-w-0">
+                <div class="font-medium text-zinc-900 dark:text-zinc-50 leading-snug">${t.title}</div>
+                <div class="mt-1.5 text-[13px] text-zinc-500 dark:text-zinc-400 leading-relaxed">${t.summary}</div>
+              </div>
+              <svg class="shrink-0 mt-1 text-zinc-300 dark:text-zinc-700 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 group-hover:translate-x-0.5 transition-all" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          `;
+        });
+
+        container.innerHTML = `
+          <div class="animate-fade-in">
+            <section>
+              <div class="flex items-center gap-2 mb-6 text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400 font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100"></span>
+                Portfolio Académico • 2025 / 2026
+              </div>
+
+              <h1 class="font-serif text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.05] tracking-tight text-zinc-900 dark:text-zinc-50 font-normal">
+                ${profile.name}. 
+                <span class="text-zinc-400 dark:text-zinc-505">
+                  Estudiante de Relaciones Laborales y Recursos Humanos.
+                </span>
+              </h1>
+
+              <p class="mt-8 max-w-2xl text-[15px] leading-[1.7] text-zinc-600 dark:text-zinc-400 font-normal">
+                ${profile.bio}
+              </p>
+
+              <div class="mt-10">
+                <a href="#tema-1" onclick="event.preventDefault(); navigateToTopic(1);" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-medium hover:bg-zinc-800 dark:hover:bg-white transition-colors">
+                  Explorar temas
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+
+              <!-- Meta data cards -->
+              <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 bg-white dark:bg-zinc-950 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+                  <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+                    Titulación
+                  </div>
+                  <div class="mt-3 text-[15px] font-medium text-zinc-900 dark:text-zinc-50 leading-snug">${profile.degree}</div>
+                </div>
+                <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 bg-white dark:bg-zinc-950 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+                  <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    Asignatura
+                  </div>
+                  <div class="mt-3 text-[15px] font-medium text-zinc-900 dark:text-zinc-50 leading-snug">${profile.subject}</div>
+                </div>
+                <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 bg-white dark:bg-zinc-950 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+                  <div class="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 font-semibold">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    Curso
+                  </div>
+                  <div class="mt-3 text-[15px] font-medium text-zinc-900 dark:text-zinc-50 leading-snug">${profile.course}</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Personal info & goals -->
+            <section class="mt-24 grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-12 items-start">
+              <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 p-8">
+                <div class="flex flex-col items-center text-center">
+                  <img src="${profile.avatar}" alt="${profile.name}" class="w-32 h-32 rounded-full object-cover ring-4 ring-white dark:ring-zinc-955 shadow-md" />
+                  <h3 class="mt-5 text-lg font-semibold text-zinc-900 dark:text-zinc-50">${profile.name}</h3>
+                  <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400 max-w-[260px] font-normal">${profile.degree}</p>
+                  <div class="mt-6 w-12 h-px bg-zinc-300 dark:bg-zinc-700"></div>
+                </div>
+              </div>
+
+              <div class="space-y-10 font-normal">
+                <div>
+                  <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400 font-semibold mb-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                    Objetivos personales
+                  </div>
+                  <ul class="space-y-3">${objHtml}</ul>
+                </div>
+
+                <div>
+                  <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400 font-semibold mb-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    Competencias desarrolladas
+                  </div>
+                  <div class="flex flex-wrap gap-2">${compHtml}</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Topics Index grid list -->
+            <section class="mt-28">
+              <div class="flex items-end justify-between mb-10 flex-wrap gap-4">
+                <div>
+                  <div class="text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400 font-semibold mb-3">Índice</div>
+                  <h2 class="font-serif text-3xl md:text-4xl tracking-tight text-zinc-900 dark:text-zinc-50 font-normal">Diez temas, un recorrido completo</h2>
+                </div>
+                <div class="text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">10 temas</div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${topicsGridHtml}</div>
+            </section>
+
+            <footer class="mt-24 pt-8 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400 flex items-center justify-between">
+              <span>© ${new Date().getFullYear()} ${profile.name}</span>
+              <span>Portfolio académico</span>
+            </footer>
+          </div>
+        `;
+      } else {
+        // --- RENDER TOPIC VIEW (Exactly matching the 5 beautiful sections!) ---
+        const topic = topics.find(t => t.id === currentTopicId);
+        
+        // Dynamic navigation tabs buttons
+        const tabList = [
+          { id: "individual", label: "P. Individual", icon: `<svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>` },
+          { id: "grupal", label: "P. Grupal", icon: `<svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>` },
+          { id: "glosario", label: "Glosario", icon: `<svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>` },
+          { id: "mapa", label: "Mapa", icon: `<svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><line x1="6" y1="9" x2="6" y2="21"></line><line x1="9" y1="6" x2="15" y2="6"></line><path d="M9 18h6"></path><circle cx="6" cy="18" r="3"></circle></svg>` },
+          { id: "reflexion", label: "Reflexión", icon: `<svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>` }
+        ];
+
+        let tabButtonsHtml = "";
+        tabList.forEach(tab => {
+          const isActive = activeTab === tab.id;
+          tabButtonsHtml += `
+            <button class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${isActive ? 'bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 shadow-sm font-semibold' : 'text-zinc-550 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'}" onclick="setTab('${tab.id}')">
+              ${tab.icon}
+              ${tab.label}
+            </button>
+          `;
+        });
+
+        // Tab Content resolution
+        let tabContentHtml = "";
+        if (activeTab === "individual") {
+          // Prácticas Individuales
+          tabContentHtml += `
+            <div class="animate-fade-in space-y-6">
+              <div class="border-b border-zinc-100 dark:border-zinc-900 pb-4">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500 font-bold">Apartado 01</p>
+                <h2 class="text-xl md:text-2xl font-serif text-zinc-900 dark:text-zinc-50 mt-1">Prácticas Individuales</h2>
+              </div>
+              ${renderPracticeBlock(topic.practicas_individuales, "individual")}
+            </div>
+          `;
+        } else if (activeTab === "grupal") {
+          // Prácticas Grupales
+          tabContentHtml += `
+            <div class="animate-fade-in space-y-6">
+              <div class="border-b border-zinc-100 dark:border-zinc-900 pb-4">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500 font-bold">Apartado 02</p>
+                <h2 class="text-xl md:text-2xl font-serif text-zinc-900 dark:text-zinc-50 mt-1">Prácticas Grupales en Equipo</h2>
+              </div>
+              ${renderPracticeBlock(topic.practicas_grupales, "grupal")}
+            </div>
+          `;
+        } else if (activeTab === "glosario") {
+          // Glosario
+          tabContentHtml += `
+            <div class="animate-fade-in space-y-6">
+              <div class="border-b border-zinc-100 dark:border-zinc-900 pb-4">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500 font-bold">Apartado 03</p>
+                <h2 class="text-xl md:text-2xl font-serif text-zinc-900 dark:text-zinc-50 mt-1">Glosario de Conceptos Clave</h2>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-normal">Documento descargable y vista previa con los términos y definiciones fundamentales del tema.</p>
+              </div>
+              ${renderFileViewer(topic.glosario, "Glosario aún no disponible", "Los glosarios de clase se irán subiendo progresivamente.")}
+            </div>
+          `;
+        } else if (activeTab === "mapa") {
+          // Concept Map (Loads original interactive HTML page from the live server inside iframe!)
+          const mapUrl = resolveAsset(topic.map);
+          tabContentHtml += `
+            <div class="animate-fade-in space-y-6">
+              <div class="border-b border-zinc-100 dark:border-zinc-900 pb-4">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500 font-bold">Apartado 04</p>
+                <h2 class="text-xl md:text-2xl font-serif text-zinc-900 dark:text-zinc-50 mt-1">Mapa Conceptual Interactivo</h2>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-normal">Navega de forma interactiva y amplía a pantalla completa el mapa de ideas clave del tema.</p>
+              </div>
+
+              <!-- Map Viewer -->
+              <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-card overflow-hidden">
+                <div class="relative w-full aspect-[16/10] bg-white">
+                  <iframe src="${mapUrl}" title="Mapa Conceptual Tema ${topic.number}" class="absolute inset-0 w-full h-full border-none"></iframe>
+                </div>
+                <div class="flex items-center justify-between px-5 py-3 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/10">
+                  <span class="text-[10px] text-zinc-555 dark:text-zinc-400 uppercase tracking-[0.18em] font-semibold">Diagrama conceptual HTML5</span>
+                  <div class="flex gap-2">
+                    <a href="${mapUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                      Ver a pantalla completa
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (activeTab === "reflexion") {
+          // Reflection Metacognitive editor with localStorage persistence
+          const storageKey = `portfolio-reflection-${topic.id}`;
+          let savedText = localStorage.getItem(storageKey);
+          if (savedText === null) {
+            savedText = topic.reflexion || "";
+          }
+
+          let editBlockHtml = "";
+          if (isEditingReflection) {
+            editBlockHtml = `
+              <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+                <div class="flex justify-end p-3 border-b border-zinc-100 dark:border-zinc-900 gap-2">
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs text-zinc-650 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors font-semibold" onclick="cancelEditingReflection()">Cancelar</button>
+                  <button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-white transition-colors font-semibold" onclick="saveReflection(${topic.id})">Guardar</button>
+                </div>
+                <div class="p-6">
+                  <textarea id="reflection-editor" class="w-full min-h-[240px] bg-transparent text-[15px] leading-[1.8] text-zinc-800 dark:text-zinc-200 focus:outline-none resize-y" placeholder="Escribe aquí tu reflexión metacognitiva sobre este tema...">${savedText}</textarea>
+                </div>
+              </div>
+            `;
+          } else {
+            let paragraphs = "";
+            if (savedText) {
+              savedText.split("\n\n").forEach(p => {
+                paragraphs += `<p class="text-[15px] leading-[1.8] text-zinc-700 dark:text-zinc-300 mb-4 last:mb-0">${p}</p>`;
+              });
+            } else {
+              paragraphs = `<div class="text-sm text-zinc-500 dark:text-zinc-400 italic">Aún no has escrito ninguna reflexión sobre este tema. Pulsa en Editar para redactar la tuya.</div>`;
+            }
+
+            editBlockHtml = `
+              <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-955">
+                <div class="flex justify-end p-3 border-b border-zinc-100 dark:border-zinc-900">
+                  <button class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors font-semibold" onclick="startEditingReflection()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4z"></path></svg>
+                    Editar reflexión
+                  </button>
+                </div>
+                <div class="p-6 md:p-8">
+                  <div class="prose prose-zinc dark:prose-invert max-w-none font-normal">${paragraphs}</div>
+                </div>
+              </div>
+            `;
+          }
+
+          tabContentHtml += `
+            <div class="animate-fade-in space-y-6">
+              <div class="border-b border-zinc-100 dark:border-zinc-900 pb-4">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500 font-bold">Apartado 05</p>
+                <h2 class="text-xl md:text-2xl font-serif text-zinc-900 dark:text-zinc-50 mt-1">Reflexión Metacognitiva</h2>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-normal">Redacta o edita tu artículo de autoevaluación. Se guardará de manera automática y local.</p>
+              </div>
+              ${editBlockHtml}
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="animate-fade-in">
+            <!-- Breadcrumbs Crumbs -->
+            <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-400 dark:text-zinc-505 mb-8 select-none font-sans">
+              <a href="#home" onclick="event.preventDefault(); navigateToHome();" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">Inicio</a>
+              <span>/</span>
+              <span class="text-zinc-600 dark:text-zinc-400 font-semibold">Tema ${String(topic.id).padStart(2, '0')}</span>
+            </div>
+
+            <!-- Header -->
+            <div class="flex items-start gap-4 mb-10">
+              <div class="text-2xl font-bold font-serif text-zinc-400 dark:text-zinc-505 mt-1">${String(topic.id).padStart(2, '0')}</div>
+              <div>
+                <h1 class="font-serif text-3xl md:text-4xl tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">${topic.title}</h1>
+                <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400 font-normal">Asignatura: ${profile.subject}</p>
+              </div>
+            </div>
+
+            <!-- Shadcn styled Tab list menu wrapper -->
+            <div class="bg-zinc-100/60 dark:bg-zinc-900/60 rounded-full p-1 h-auto flex gap-1 mb-8 overflow-x-auto w-max max-w-full" style="-webkit-overflow-scrolling: touch;">
+              ${tabButtonsHtml}
+            </div>
+
+            <!-- Render Active tab content -->
+            <div class="min-h-[300px]">
+              ${tabContentHtml}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Tab switcher
+    window.setTab = function(tabId) {
+      activeTab = tabId;
+      isEditingReflection = false;
+      renderMainContent();
+    }
+
+    // Reflection controls
+    window.startEditingReflection = function() {
+      isEditingReflection = true;
+      renderMainContent();
+      document.getElementById("reflection-editor").focus();
+    }
+
+    window.cancelEditingReflection = function() {
+      isEditingReflection = false;
+      renderMainContent();
+    }
+
+    window.saveReflection = function(topicId) {
+      const textVal = document.getElementById("reflection-editor").value;
+      localStorage.setItem(`portfolio-reflection-${topicId}`, textVal);
+      isEditingReflection = false;
+      renderMainContent();
+    }
+
+    // URL Routing Handler
+    function handleRouting() {
+      const hash = window.location.hash;
+      if (hash.startsWith("#tema-")) {
+        const id = parseInt(hash.replace("#tema-", ""), 10);
+        if (topics.some(t => t.id === id)) {
+          currentTopicId = id;
+          activeTab = "individual"; // Default tab
+          isEditingReflection = false;
+        } else {
+          currentTopicId = null;
+        }
+      } else {
+        currentTopicId = null;
+      }
+      renderNavigation();
+      renderMainContent();
+    }
+
+    window.addEventListener("hashchange", handleRouting);
+
+    // Bootstrap
+    initTheme();
+    handleRouting();
+  </script>
+</body>
+</html>
